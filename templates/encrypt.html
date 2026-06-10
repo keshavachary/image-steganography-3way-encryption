@@ -1,0 +1,48 @@
+<!-- templates/encrypt.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h3>Encrypt & Hide Data 🧩</h3>
+    <p class="text-muted">
+      The message will be protected using 3-way encryption and embedded into the image.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label class="form-label">Receiver Username</label>
+        <input name="receiver" class="form-control" placeholder="e.g. john_doe" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Secret Message</label>
+        <textarea name="message" rows="4" class="form-control" required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Cover Image (PNG/JPG)</label>
+        <input type="file" name="cover_image" class="form-control" accept="image/*" required>
+      </div>
+
+      <button class="btn btn-primary">Encrypt & Generate Stego Image</button>
+    </form>
+
+    {% if decrypt_link %}
+      <hr>
+      <h5>✅ Encryption Successful!</h5>
+      <p>Share this secure decryption link with the receiver:</p>
+      <div class="input-group mb-3">
+        <input type="text" class="form-control" value="{{ decrypt_link }}" readonly>
+        <button class="btn btn-outline-secondary" onclick="navigator.clipboard.writeText('{{ decrypt_link }}')">
+          Copy
+        </button>
+      </div>
+
+      {% if stego_image_url %}
+        <h6>Stego Image Preview</h6>
+        <img src="{{ stego_image_url }}" alt="Stego Image" class="img-fluid border">
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

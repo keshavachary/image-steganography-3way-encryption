@@ -1,0 +1,21 @@
+<!-- templates/dashboard.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h3>Welcome, {{ user.username }} 👋</h3>
+    <p class="text-muted">
+      This is your secure steganography dashboard.
+    </p>
+
+    <div class="mt-4">
+      <a href="{{ url_for('keys') }}" class="btn btn-outline-primary me-2">
+        🔑 Manage Keys
+      </a>
+      <a href="{{ url_for('encrypt_view') }}" class="btn btn-primary me-2">
+        🧩 Encrypt & Hide Data
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

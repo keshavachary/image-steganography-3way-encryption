@@ -1,0 +1,40 @@
+<!-- templates/keys.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h3>Key Management 🔑</h3>
+    <p class="text-muted">
+      Generate or reset your RSA key pair.  
+      Your <strong>public key</strong> is stored on the server.  
+      Your <strong>private key</strong> is shown once – you must save it safely.
+    </p>
+
+    <form method="POST">
+      <button class="btn btn-danger mt-2">
+        Generate / Reset Key Pair
+      </button>
+    </form>
+
+    <hr>
+
+    <h5>Current Public Key</h5>
+    {% if user.public_key_pem %}
+      <pre class="bg-light p-2 small">{{ user.public_key_pem }}</pre>
+      <p class="text-muted">Key version: {{ user.key_version }}</p>
+    {% else %}
+      <p class="text-muted">No public key generated yet.</p>
+    {% endif %}
+
+    {% if private_key_pem %}
+      <hr>
+      <h5>Your New Private Key (Copy & Save!)</h5>
+      <p class="text-danger small">
+        This will not be stored on the server.  
+        Download / copy it and keep it in a safe place.
+      </p>
+      <textarea class="form-control small" rows="8" readonly>{{ private_key_pem }}</textarea>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

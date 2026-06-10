@@ -1,0 +1,22 @@
+<!-- templates/decrypt.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h3>Decrypt Hidden Data 🔓</h3>
+    <p class="text-muted">
+      This link is associated with a specific stego image.  
+      Upload the correct <strong>private key</strong> that matches your current key version.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label class="form-label">Private Key (.pem file)</label>
+        <input type="file" name="private_key" class="form-control" required>
+      </div>
+
+      <button class="btn btn-primary">Decrypt Message</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

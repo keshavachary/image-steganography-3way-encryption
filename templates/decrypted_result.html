@@ -1,0 +1,16 @@
+<!-- templates/decrypted_result.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h3>Decrypted Message ✅</h3>
+    <div class="card mt-3">
+      <div class="card-body">
+        <pre class="mb-0">{{ message }}</pre>
+      </div>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="btn btn-link mt-3">Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}
